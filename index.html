@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salida del 29 de diciembre 🎉 | Invitación interactiva</title>
+  <meta name="description"
+    content="¡Tenemos una salida pendiente el 29 de diciembre de 2026! Escoge nuestra próxima aventura y confirma tu asistencia." />
+  <meta name="theme-color" content="#FFFBF2" />
+
+  <!-- Open Graph / WhatsApp / Redes -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="¡Tenemos una salida pendiente! 🎉 (29 de diciembre)" />
+  <meta property="og:description"
+    content="Escoge nuestra próxima aventura entre 4 planes y guarda la fecha en tu calendario." />
+  <meta property="og:image" content="assets/playa-pizza.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon SVG ligero -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23FFB703' stroke='%231E1B18' stroke-width='6'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='56'%3E%F0%9F%8E%89%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <!-- Decorative ambient background shapes -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="bg-blob bg-blob--coral"></span>
+    <span class="bg-blob bg-blob--mango"></span>
+    <span class="bg-blob bg-blob--teal"></span>
+    <span class="bg-sticker bg-sticker--1">🍕</span>
+    <span class="bg-sticker bg-sticker--2">🎢</span>
+    <span class="bg-sticker bg-sticker--3">🍜</span>
+    <span class="bg-sticker bg-sticker--4">✨</span>
+  </div>
+
+  <!-- Confetti celebration canvas -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Top compact step navigation -->
+    <header class="top-nav" id="top-nav" aria-label="Progreso de la invitación">
+      <button type="button" class="brand-chip" id="brand-home-btn" title="Volver al inicio">
+        <span class="brand-chip__dot" aria-hidden="true"></span>
+        <span>29 DIC · 2026</span>
+      </button>
+
+      <nav class="step-pills" aria-label="Pasos">
+        <button type="button" class="step-pill is-active" data-step-target="welcome">
+          <span class="step-pill__num">1</span>
+          <span class="step-pill__label">Inicio</span>
+        </button>
+        <button type="button" class="step-pill" data-step-target="options">
+          <span class="step-pill__num">2</span>
+          <span class="step-pill__label">Opciones</span>
+        </button>
+        <button type="button" class="step-pill" data-step-target="form" disabled>
+          <span class="step-pill__num">3</span>
+          <span class="step-pill__label">Detalles</span>
+        </button>
+        <button type="button" class="step-pill" data-step-target="confirm" disabled>
+          <span class="step-pill__num">4</span>
+          <span class="step-pill__label">¡Listo!</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="screens-stage" id="screens-stage">
+      <!-- ==================== SCREEN 1: WELCOME ==================== -->
+      <section class="screen is-active" id="screen-welcome" aria-labelledby="welcome-title">
+        <div class="welcome-card">
+          <div class="welcome-card__tape" aria-hidden="true"></div>
+
+          <div class="welcome-badges">
+            <span class="pill-badge pill-badge--mango">💌 Invitación formal pero no formal</span>
+            <span class="pill-badge pill-badge--teal">Antes que acabe 2026</span>
+          </div>
+
+          <h1 class="welcome-title" id="welcome-title">
+            ¡Tenemos una salida pendiente! <span class="wiggle-emoji" aria-hidden="true">🎉</span>
+          </h1>
+
+          <div class="date-ticket">
+            <span class="date-ticket__icon" aria-hidden="true">📅</span>
+            <div class="date-ticket__text">
+              <strong>Fecha: 29 de diciembre.</strong>
+              <span>Martes 29 de diciembre de 2026 </span>
+            </div>
+          </div>
+
+          <p class="welcome-subtitle">
+            <strong>Escoge el plan:</strong>
+          </p>
+
+          <p class="welcome-note">
+            Hay tres planes sobre la mesa: Uno mas cuestionable que otro.
+            Cualquiera que elijas es peor que el anterior.
+          </p>
+
+          <div class="welcome-preview-row" aria-hidden="true">
+            <span class="mini-tag">🍕 Playa</span>
+            <span class="mini-tag">🎢 Juegos </span>
+            <span class="mini-tag">🍜 Arenales</span>
+            <span class="mini-tag">🤔 Tu plan</span>
+          </div>
+
+          <div class="welcome-actions">
+            <button type="button" class="btn btn--primary btn--xl" id="start-btn">
+              <span>Ver opciones</span>
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </button>
+            <p class="handwritten-note">Promesa: Las risas nunca faltan :V ✍️</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 2: OPTIONS ==================== -->
+      <section class="screen" id="screen-options" aria-labelledby="options-title" hidden>
+        <div class="section-header">
+          <span class="pill-badge pill-badge--coral">Paso 1 de 2 · Elige tu destino</span>
+          <h2 class="section-title" id="options-title">Escoge nuestra aventura</h2>
+          <p class="section-lead">
+            Por la anecdota. Ninguna garantiza mantener la dignidad intacta al 100%.
+          </p>
+        </div>
+
+        <div class="plans-grid" id="plans-grid" role="list">
+          <!-- Cards rendered cleanly by js/app.js using js/plans.js -->
+        </div>
+
+        <div class="options-footer-bar">
+          <button type="button" class="btn btn--ghost" id="back-to-welcome-btn">
+            ← Volver a la portada
+          </button>
+          <p class="options-hint">
+            💡 Puedes cambiar de plan después si te arrepientes; esto no es un contrato notarial.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 3: CONFIRMATION FORM ==================== -->
+      <section class="screen" id="screen-form" aria-label="Formulario de confirmación" hidden>
+        <div class="form-layout">
+          <div class="form-top-actions">
+            <button type="button" class="btn btn--ghost btn--sm" id="back-to-options-btn">
+              ← Cambiar de plan
+            </button>
+            <span class="pill-badge pill-badge--lavender">Paso 2 de 2 · Confirma tu plan</span>
+          </div>
+
+          <!-- Selected Plan Recap -->
+          <aside class="chosen-recap" id="chosen-recap" aria-label="Resumen del plan elegido">
+            <!-- Populated dynamically -->
+          </aside>
+
+          <!-- Form Card -->
+          <div class="form-card">
+            <form id="rsvp-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="field-label" for="meeting-time">
+                    Hora propuesta para el encuentro <span class="req-star" aria-hidden="true">*</span>
+                  </label>
+                  <input type="time" id="meeting-time" name="meetingTime" class="field-input" required />
+                  <div class="quick-times" aria-label="Horarios sugeridos">
+                    <span class="quick-times__label">Sugeridas:</span>
+                    <button type="button" class="time-chip" data-time="17:00">17:00</button>
+                    <button type="button" class="time-chip" data-time="18:00">18:00</button>
+                    <button type="button" class="time-chip" data-time="19:00">19:00</button>
+                    <button type="button" class="time-chip" data-time="20:00">20:00</button>
+                  </div>
+                  <p class="field-error" id="error-meetingTime" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <label class="field-label" for="guest-email">
+                    Correo electrónico <span class="req-star" aria-hidden="true">*</span>
+                  </label>
+                  <input type="email" id="guest-email" name="guestEmail" class="field-input" autocomplete="email"
+                    placeholder="tu.correo@ejemplo.com" required />
+                  <p class="field-hint">Solo queda en tu resumen del evento (nada de spam ni correos falsos).</p>
+                  <p class="field-error" id="error-guestEmail" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="field-label" for="guest-comments">
+                  Comentarios adicionales <span class="optional-tag">Opcional</span>
+                </label>
+                <textarea id="guest-comments" name="comments" class="field-input field-textarea" rows="3"
+                  placeholder="Alergias, antojos, punto de encuentro sugerido o advertencias legales..."></textarea>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn--primary btn--xl btn--full" id="confirm-submit-btn">
+                  <span>Confirmar salida</span>
+                  <span aria-hidden="true">🎉</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 4: CONFIRMATION & CALENDAR ==================== -->
+      <section class="screen" id="screen-confirm" aria-labelledby="confirm-title" hidden>
+        <div class="confirm-wrapper">
+          <div class="confirm-hero">
+            <span class="pill-badge pill-badge--teal">✅ Plan oficialmente amarrado</span>
+            <h2 class="confirm-title" id="confirm-title">¡Confirmadísimo! 🎉</h2>
+            <p class="confirm-quip" id="confirm-quip"></p>
+
+            <div class="notify-status" id="notify-status" role="status" aria-live="polite" hidden>
+              <span class="notify-status__text" id="notify-status-text"></span>
+              <button type="button" class="notify-status__retry" id="notify-retry-btn" hidden>Reintentar</button>
+            </div>
+          </div>
+
+          <!-- Boarding-pass style summary ticket -->
+          <article class="ticket-card" aria-label="Resumen de tu salida confirmada">
+            <div class="ticket-card__top">
+              <div class="ticket-plan">
+                <img class="ticket-plan__img" id="summary-plan-img" src="" alt="" />
+                <div class="ticket-plan__info">
+                  <span class="adventure-tag" id="summary-plan-level"></span>
+                  <h3 class="ticket-plan__title" id="summary-plan-title"></h3>
+                  <p class="ticket-plan__desc" id="summary-plan-desc"></p>
+                </div>
+              </div>
+              <div class="ticket-stamp" aria-hidden="true">
+                <span>CONFIRMADO</span>
+                <strong>29 DIC 2026</strong>
+              </div>
+            </div>
+
+            <div class="ticket-proposal-box" id="summary-proposal-box" hidden>
+              <span class="ticket-proposal-box__label">💡 Tu propuesta sorpresa:</span>
+              <p class="ticket-proposal-box__text" id="summary-proposal-text"></p>
+            </div>
+
+            <div class="ticket-divider" aria-hidden="true">
+              <span class="ticket-notch ticket-notch--left"></span>
+              <span class="ticket-dashes"></span>
+              <span class="ticket-notch ticket-notch--right"></span>
+            </div>
+
+            <dl class="ticket-details">
+              <div class="ticket-detail">
+                <dt>📅 Fecha</dt>
+                <dd>Martes 29 de diciembre de 2026</dd>
+              </div>
+              <div class="ticket-detail">
+                <dt>⏰ Hora de encuentro</dt>
+                <dd id="summary-time"></dd>
+              </div>
+              <div class="ticket-detail ticket-detail--wide">
+                <dt>✉️ Correo registrado</dt>
+                <dd id="summary-email"></dd>
+              </div>
+              <div class="ticket-detail ticket-detail--wide" id="summary-comments-wrap" hidden>
+                <dt>💬 Comentarios adicionales</dt>
+                <dd id="summary-comments"></dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Calendar Export Actions -->
+          <div class="calendar-panel">
+            <h3 class="calendar-panel__title">Guárdalo en tu calendario para que no se nos escape</h3>
+            <p class="calendar-panel__sub">
+              Evento: <strong>Salida del 29 de diciembre 🎉</strong> · Compatible con Google Calendar, Apple Calendar
+              y Outlook.
+            </p>
+
+            <div class="calendar-actions">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--lg"
+                id="google-calendar-btn">
+                <span aria-hidden="true">📆</span>
+                <span>Agregar a Google Calendar</span>
+              </a>
+
+              <button type="button" class="btn btn--secondary btn--lg" id="download-ics-btn">
+                <span aria-hidden="true">🎟️</span>
+                <span>Descargar ticket</span>
+              </button>
+            </div>
+
+            <p class="honest-note" role="note">
+              <span aria-hidden="true">🤫</span>
+              <span>
+                <strong>Nota honesta:</strong> esta invitación está en beta por que con la θ se corregirá. Si no
+                funciona el añadir al calendar le tomas ss y la pasas por WSSP .
+              </span>
+            </p>
+          </div>
+
+          <div class="confirm-footer-actions">
+            <button type="button" class="btn btn--ghost" id="edit-details-btn">
+              ← Editar mis datos
+            </button>
+            <button type="button" class="btn btn--ghost" id="change-plan-from-confirm-btn">
+              🔄 Elegir otro plan
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Hecho con mis manitos UwU</p>
+    </footer>
+  </div>
+
+  <script src="js/plans.js" defer></script>
+  <script src="js/calendar.js" defer></script>
+  <script src="js/notify.js" defer></script>
+  <script src="js/confetti.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+
+</html>
