@@ -461,7 +461,7 @@
     if (res.ok) {
       setNotifyUi('sent', `📩 ${res.message}`, false);
     } else {
-      const canRetry = res.reason !== 'local-file';
+      const canRetry = res.reason !== 'missing-key';
       setNotifyUi('error', `⚠️ ${res.message}`, canRetry);
     }
   }

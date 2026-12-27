@@ -1,25 +1,37 @@
 /**
- * Envío real de notificación por correo mediante FormSubmit (gratis, sin backend)
- * hacia el correo configurado del organizador.
+ * Envío real de notificación por correo mediante Web3Forms (gratis, 250 envíos/mes)
+ * hacia el correo asociado a tu Access Key (andrewjoa59@gmail.com).
+ *
+ * Cómo obtener tu Access Key en 15 segundos (sin crear cuenta):
+ * 1. Entra a https://web3forms.com/#start
+ * 2. Escribe andrewjoa59@gmail.com y haz clic en "Create Access Key".
+ * 3. Copia la clave que llega a tu Gmail y pégala en WEB3FORMS_ACCESS_KEY abajo.
  */
 (function (global) {
   'use strict';
 
-  const HOST_EMAIL = 'andrewjoa59@gmail.com';
-  const ENDPOINT = `https://formsubmit.co/ajax/${HOST_EMAIL}`;
+  const WEB3FORMS_ACCESS_KEY = 'e2badd5a-6632-4d0d-8351-bceaf4208695';
+  const ENDPOINT = 'https://api.web3forms.com/submit';
   const REQUEST_TIMEOUT_MS = 12000;
+
+  function isKeyConfigured() {
+    return (
+      typeof WEB3FORMS_ACCESS_KEY === 'string' &&
+      WEB3FORMS_ACCESS_KEY.trim().length > 10 &&
+      WEB3FORMS_ACCESS_KEY.trim() !== 'PEGA_AQUI_TU_ACCESS_KEY'
+    );
+  }
 
   async function sendPlanNotification(data) {
     if (!data || !data.plan) {
       return { ok: false, reason: 'invalid', message: 'Faltan datos del plan para enviar el aviso.' };
     }
 
-    // FormSubmit requiere un origen HTTP/HTTPS (por ejemplo Vercel); no acepta file://
-    if (typeof window !== 'undefined' && window.location && window.location.protocol === 'file:') {
+    if (!isKeyConfigured()) {
       return {
         ok: false,
-        reason: 'local-file',
-        message: 'El envío de correo se activa al abrir la web desde un servidor (como Vercel), no como archivo local.'
+        reason: 'missing-key',
+        message: 'Falta pegar tu Access Key de Web3Forms en js/notify.js para activar el envío automático.'
       };
     }
 
@@ -29,15 +41,16 @@
         : data.meetingTime;
 
     const payload = {
-      Plan: `${data.plan.letter}. ${data.plan.title}`,
+      access_key: WEB3FORMS_ACCESS_KEY.trim(),
+      subject: `🎉 Salida 29 de diciembre — Eligió: ${data.plan.shortTitle.trim()}`,
+      from_name: 'Invitación Salida 29 de diciembre',
+      replyto: data.guestEmail,
+      botcheck: false,
+      'Plan elegido': `${data.plan.letter}. ${data.plan.title}`,
       Fecha: 'Martes 29 de diciembre de 2026',
-      Hora: readableTime,
+      'Hora propuesta': readableTime,
       'Correo de la invitada': data.guestEmail,
-      email: data.guestEmail,
-      Comentarios: data.comments && data.comments.trim() ? data.comments.trim() : 'Sin comentarios adicionales',
-      _subject: `🎉 Salida 29 de diciembre — Eligió: ${data.plan.shortTitle.trim()}`,
-      _template: 'table',
-      _captcha: 'false'
+      Comentarios: data.comments && data.comments.trim() ? data.comments.trim() : 'Sin comentarios adicionales'
     };
 
     if (data.plan.isCustom && data.customProposal) {
@@ -65,20 +78,10 @@
         result = {};
       }
 
-      const isSuccess = response.ok && (result.success === true || result.success === 'true');
-      if (isSuccess) {
+      if (response.ok && result.success === true) {
         return {
           ok: true,
           message: '¡Aviso enviado! Ya le llegó un correo con el plan que elegiste.'
-        };
-      }
-
-      const rawMsg = String(result.message || '');
-      if (/activat|confirm/i.test(rawMsg)) {
-        return {
-          ok: false,
-          reason: 'activation',
-          message: 'Falta activar el correo receptor una sola vez (revisa el enlace de FormSubmit en Gmail).'
         };
       }
 
@@ -99,8 +102,8 @@
   }
 
   global.NotifyHelper = {
-    HOST_EMAIL,
     ENDPOINT,
+    isKeyConfigured,
     sendPlanNotification
   };
 })(window);
